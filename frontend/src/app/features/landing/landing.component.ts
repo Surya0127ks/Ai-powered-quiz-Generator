@@ -622,18 +622,19 @@ interface FaqItem {
     }
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.15rem, 4.3vw, 3.5rem);
-      font-weight: 500;
+      font-size: clamp(2.1rem, 3.8vw, 3.15rem);
+      font-weight: 700;
       color: var(--text-heading) !important;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
+      line-height: 1.12;
+      letter-spacing: -0.028em;
+      text-wrap: balance;
       margin: 0 0 1rem 0;
     }
     .hero-subtitle {
-      font-size: 1.02rem;
+      font-size: 1.04rem;
       color: var(--text-body);
-      line-height: 1.58;
-      max-width: 34rem;
+      line-height: 1.62;
+      max-width: 35rem;
       margin: 0 0 1.65rem 0;
       font-weight: 400;
     }
@@ -654,8 +655,8 @@ interface FaqItem {
       background: var(--color-primary-600);
       border: 1px solid var(--color-primary-600);
       color: #ffffff !important;
-      font-size: 0.9375rem;
-      font-weight: 500;
+      font-size: 0.95rem;
+      font-weight: 600;
       border-radius: 8px;
       text-decoration: none;
       transition: background-color var(--transition-fast), transform var(--transition-fast);
@@ -671,8 +672,8 @@ interface FaqItem {
       background: var(--bg-surface);
       color: var(--text-heading) !important;
       border: 1px solid var(--border-strong);
-      font-size: 0.9375rem;
-      font-weight: 500;
+      font-size: 0.95rem;
+      font-weight: 600;
       border-radius: 8px;
       text-decoration: none;
       transition: background-color var(--transition-fast), transform var(--transition-fast);
@@ -684,8 +685,9 @@ interface FaqItem {
       flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem 0.65rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 500;
       color: var(--text-muted);
       margin: 0;
     }
@@ -779,10 +781,11 @@ interface FaqItem {
       color: var(--text-muted);
     }
     .folio-q-text {
-      font-size: 0.9375rem;
-      font-weight: 500;
+      font-family: var(--font-heading);
+      font-size: 0.98rem;
+      font-weight: 600;
       color: var(--text-heading);
-      line-height: 1.45;
+      line-height: 1.48;
       margin: 0;
     }
     .folio-options {
@@ -794,11 +797,12 @@ interface FaqItem {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.625rem 0.875rem;
+      padding: 0.65rem 0.9rem;
       border: 1px solid var(--border-hairline);
       border-radius: 8px;
       background: var(--bg-surface);
-      font-size: 0.875rem;
+      font-size: 0.9125rem;
+      font-weight: 500;
       color: var(--text-body);
     }
     .folio-opt.selected {
@@ -898,17 +902,18 @@ interface FaqItem {
       margin-bottom: 0.65rem;
     }
     .section-heading {
-      font-size: clamp(1.625rem, 3vw, 2.125rem);
-      font-weight: 500;
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      font-weight: 700;
       color: var(--text-heading) !important;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+      letter-spacing: -0.022em;
+      line-height: 1.18;
       margin: 0 0 0.75rem 0;
     }
     .section-description {
-      font-size: 1rem;
+      font-size: 1.02rem;
       color: var(--text-body);
-      line-height: 1.6;
+      line-height: 1.62;
       margin: 0;
     }
 
@@ -949,15 +954,16 @@ interface FaqItem {
       color: var(--color-success-text);
     }
     .feature-card h3 {
-      font-size: 1rem;
-      font-weight: 500;
+      font-family: var(--font-heading);
+      font-size: 1.04rem;
+      font-weight: 600;
       color: var(--text-heading) !important;
       margin: 0 0 0.5rem 0;
     }
     .feature-card p {
-      font-size: 0.875rem;
+      font-size: 0.925rem;
       color: var(--text-body);
-      line-height: 1.55;
+      line-height: 1.6;
       margin: 0;
     }
     .code-pill {
@@ -994,15 +1000,16 @@ interface FaqItem {
       margin-bottom: 0.875rem;
     }
     .step-card h3 {
-      font-size: 1rem;
-      font-weight: 500;
+      font-family: var(--font-heading);
+      font-size: 1.04rem;
+      font-weight: 600;
       color: var(--text-heading) !important;
       margin: 0 0 0.5rem 0;
     }
     .step-card p {
-      font-size: 0.875rem;
+      font-size: 0.925rem;
       color: var(--text-body);
-      line-height: 1.55;
+      line-height: 1.6;
       margin: 0;
     }
 
@@ -1034,15 +1041,16 @@ interface FaqItem {
     .role-label-amber   { color: var(--color-warning-text); }
     .role-label-teal    { color: var(--color-teal-text); }
     .role-card h3 {
-      font-size: 1.125rem;
-      font-weight: 500;
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 600;
       color: var(--text-heading) !important;
       margin: 0 0 0.625rem 0;
     }
     .role-card p {
-      font-size: 0.875rem;
+      font-size: 0.925rem;
       color: var(--text-body);
-      line-height: 1.55;
+      line-height: 1.6;
       margin: 0 0 1.25rem 0;
     }
     .role-bullets {
@@ -1138,8 +1146,9 @@ interface FaqItem {
       gap: 0.75rem;
       h2 {
         font-family: var(--font-display);
-        font-size: clamp(1.75rem, 3.2vw, 2.25rem);
-        font-weight: 500;
+        font-size: clamp(1.68rem, 3vw, 2.15rem);
+        font-weight: 700;
+        letter-spacing: -0.022em;
         color: var(--text-heading) !important;
         margin: 0;
       }
@@ -1244,9 +1253,9 @@ interface FaqItem {
         margin-bottom: 0.7rem;
       }
       .hero-title {
-        font-size: clamp(1.85rem, 7.6vw, 2.2rem);
-        font-weight: 600;
-        line-height: 1.12;
+        font-size: clamp(1.78rem, 7.2vw, 2.15rem);
+        font-weight: 700;
+        line-height: 1.15;
         text-wrap: balance;
         margin-bottom: 0.7rem;
       }

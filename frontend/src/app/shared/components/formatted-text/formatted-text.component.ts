@@ -72,15 +72,17 @@ const PROSE_LIST_PREFIX = /^(?:\d+[.)]\s+|[ivxIVX]+[.)]\s+|[A-Da-d][.)]\s+|State
       color: inherit;
     }
     .ft-variant-question {
-      font-size: 1.08rem;
+      font-family: var(--font-heading);
+      font-size: 1.125rem;
       font-weight: 600;
       line-height: 1.55;
       color: var(--text-heading);
     }
     .ft-variant-option {
-      font-size: 0.94rem;
+      font-family: var(--font-body);
+      font-size: 0.96875rem;
       font-weight: 500;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--text-heading);
     }
     .ft-inline-code {
