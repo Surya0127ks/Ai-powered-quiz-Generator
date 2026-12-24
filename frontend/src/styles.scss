@@ -90,26 +90,26 @@
   --surface-tint-emerald: #f1fbf5;
 
   /* ---------- Typography ---------- */
-  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body:    'Instrument Sans', system-ui, -apple-system, sans-serif;
   --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
   --font-formal:  'Cinzel', serif;
   --font-serif:   var(--font-formal);
 
-  --fs-xs:   0.8125rem; /* 13px */
-  --fs-sm:   0.9rem;    /* 14.4px */
-  --fs-base: 0.975rem;  /* 15.6px */
-  --fs-lg:   1.15rem;   /* 18.4px */
-  --fs-xl:   1.4rem;    /* 22.4px */
+  --fs-xs:   0.75rem;   /* 12px */
+  --fs-sm:   0.875rem;  /* 14px */
+  --fs-base: 0.9375rem; /* 15px */
+  --fs-lg:   1.125rem;  /* 18px */
+  --fs-xl:   1.375rem;  /* 22px */
   --fs-2xl:  1.75rem;   /* 28px */
   --fs-3xl:  2.25rem;   /* 36px */
 
   --fw-regular:   400;
   --fw-medium:    500;
   --fw-semibold:  600;
-  --fw-bold:      700;
-  --fw-extrabold: 700;
+  --fw-bold:      600;
+  --fw-extrabold: 600;
 
   --lh-tight: 1.15;
   --lh-normal: 1.5;
@@ -262,8 +262,6 @@ html, body {
   color: var(--text-body);
   background: var(--bg-app);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -301,10 +299,10 @@ h1, h2, h3, h4 {
   margin: 0;
 }
 
-h1 { font-size: var(--fs-3xl); font-weight: var(--fw-bold); letter-spacing: -0.025em; }
-h2 { font-size: var(--fs-2xl); font-weight: var(--fw-semibold); }
-h3 { font-size: var(--fs-xl);  font-weight: var(--fw-semibold); }
-h4 { font-size: var(--fs-lg);  font-weight: var(--fw-semibold); }
+h1 { font-size: var(--fs-3xl); font-weight: var(--fw-medium); letter-spacing: -0.025em; }
+h2 { font-size: var(--fs-2xl); font-weight: var(--fw-medium); }
+h3 { font-size: var(--fs-xl);  font-weight: var(--fw-medium); }
+h4 { font-size: var(--fs-lg);  font-weight: var(--fw-medium); }
 
 p  { margin: 0; color: var(--text-body); }
 small, .text-muted { font-size: var(--fs-sm); color: var(--text-muted); }
@@ -343,7 +341,7 @@ a {
   justify-content: center;
   gap: var(--space-2);
   font-family: var(--font-body);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
   font-size: var(--fs-sm);
   padding: 8px 16px;
   border-radius: var(--radius-md);

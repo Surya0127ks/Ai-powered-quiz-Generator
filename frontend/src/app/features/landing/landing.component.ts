@@ -622,19 +622,18 @@ interface FaqItem {
     }
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.1rem, 3.8vw, 3.15rem);
-      font-weight: 700;
+      font-size: clamp(2.15rem, 4.3vw, 3.5rem);
+      font-weight: 500;
       color: var(--text-heading) !important;
-      line-height: 1.12;
-      letter-spacing: -0.028em;
-      text-wrap: balance;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
       margin: 0 0 1rem 0;
     }
     .hero-subtitle {
-      font-size: 1.04rem;
+      font-size: 1.02rem;
       color: var(--text-body);
-      line-height: 1.62;
-      max-width: 35rem;
+      line-height: 1.58;
+      max-width: 34rem;
       margin: 0 0 1.65rem 0;
       font-weight: 400;
     }
@@ -655,8 +654,8 @@ interface FaqItem {
       background: var(--color-primary-600);
       border: 1px solid var(--color-primary-600);
       color: #ffffff !important;
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.9375rem;
+      font-weight: 500;
       border-radius: 8px;
       text-decoration: none;
       transition: background-color var(--transition-fast), transform var(--transition-fast);
@@ -672,8 +671,8 @@ interface FaqItem {
       background: var(--bg-surface);
       color: var(--text-heading) !important;
       border: 1px solid var(--border-strong);
-      font-size: 0.95rem;
-      font-weight: 600;
+      font-size: 0.9375rem;
+      font-weight: 500;
       border-radius: 8px;
       text-decoration: none;
       transition: background-color var(--transition-fast), transform var(--transition-fast);
@@ -685,9 +684,8 @@ interface FaqItem {
       flex-wrap: wrap;
       align-items: center;
       gap: 0.45rem 0.65rem;
-      font-family: var(--font-body);
-      font-size: 0.84rem;
-      font-weight: 500;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       color: var(--text-muted);
       margin: 0;
     }
@@ -781,11 +779,10 @@ interface FaqItem {
       color: var(--text-muted);
     }
     .folio-q-text {
-      font-family: var(--font-heading);
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-size: 0.9375rem;
+      font-weight: 500;
       color: var(--text-heading);
-      line-height: 1.48;
+      line-height: 1.45;
       margin: 0;
     }
     .folio-options {
@@ -797,12 +794,11 @@ interface FaqItem {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.65rem 0.9rem;
+      padding: 0.625rem 0.875rem;
       border: 1px solid var(--border-hairline);
       border-radius: 8px;
       background: var(--bg-surface);
-      font-size: 0.9125rem;
-      font-weight: 500;
+      font-size: 0.875rem;
       color: var(--text-body);
     }
     .folio-opt.selected {
@@ -902,18 +898,17 @@ interface FaqItem {
       margin-bottom: 0.65rem;
     }
     .section-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.65rem, 3vw, 2.15rem);
-      font-weight: 700;
+      font-size: clamp(1.625rem, 3vw, 2.125rem);
+      font-weight: 500;
       color: var(--text-heading) !important;
-      letter-spacing: -0.022em;
-      line-height: 1.18;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
       margin: 0 0 0.75rem 0;
     }
     .section-description {
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--text-body);
-      line-height: 1.62;
+      line-height: 1.6;
       margin: 0;
     }
 
@@ -954,16 +949,15 @@ interface FaqItem {
       color: var(--color-success-text);
     }
     .feature-card h3 {
-      font-family: var(--font-heading);
-      font-size: 1.04rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 500;
       color: var(--text-heading) !important;
       margin: 0 0 0.5rem 0;
     }
     .feature-card p {
-      font-size: 0.925rem;
+      font-size: 0.875rem;
       color: var(--text-body);
-      line-height: 1.6;
+      line-height: 1.55;
       margin: 0;
     }
     .code-pill {
@@ -1000,16 +994,15 @@ interface FaqItem {
       margin-bottom: 0.875rem;
     }
     .step-card h3 {
-      font-family: var(--font-heading);
-      font-size: 1.04rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 500;
       color: var(--text-heading) !important;
       margin: 0 0 0.5rem 0;
     }
     .step-card p {
-      font-size: 0.925rem;
+      font-size: 0.875rem;
       color: var(--text-body);
-      line-height: 1.6;
+      line-height: 1.55;
       margin: 0;
     }
 
@@ -1041,16 +1034,15 @@ interface FaqItem {
     .role-label-amber   { color: var(--color-warning-text); }
     .role-label-teal    { color: var(--color-teal-text); }
     .role-card h3 {
-      font-family: var(--font-heading);
-      font-size: 1.15rem;
-      font-weight: 600;
+      font-size: 1.125rem;
+      font-weight: 500;
       color: var(--text-heading) !important;
       margin: 0 0 0.625rem 0;
     }
     .role-card p {
-      font-size: 0.925rem;
+      font-size: 0.875rem;
       color: var(--text-body);
-      line-height: 1.6;
+      line-height: 1.55;
       margin: 0 0 1.25rem 0;
     }
     .role-bullets {
@@ -1146,9 +1138,8 @@ interface FaqItem {
       gap: 0.75rem;
       h2 {
         font-family: var(--font-display);
-        font-size: clamp(1.68rem, 3vw, 2.15rem);
-        font-weight: 700;
-        letter-spacing: -0.022em;
+        font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+        font-weight: 500;
         color: var(--text-heading) !important;
         margin: 0;
       }
@@ -1233,47 +1224,33 @@ interface FaqItem {
 
     @media (max-width: 640px) {
       .hide-xs, .hide-mobile-xs { display: none; }
-      .landing-navbar { background: var(--bg-surface); border-bottom-color: var(--border-strong); }
       .landing-navbar .nav-container { padding-inline: 1rem; gap: 0.5rem; }
-      .btn-primary-nav { padding: 0 0.9rem; font-size: 0.875rem; font-weight: 600; height: 36px; }
+      .btn-primary-nav { padding: 0 0.85rem; font-size: 0.8125rem; height: 34px; }
 
-      .hero-band {
-        background-image:
-          radial-gradient(rgba(29, 78, 216, 0.11) 1px, transparent 1px),
-          linear-gradient(180deg, var(--surface-tint-blue) 0%, var(--bg-app) 100%);
-      }
       .hero-section { padding: 1.5rem 1rem 2rem; min-height: auto; }
-      .hero-split { gap: 1.4rem; }
+      .hero-split { gap: 1.35rem; }
       .hero-copy { align-items: center; text-align: center; }
-      .hero-kicker {
-        font-size: 0.8rem;
-        font-weight: 600;
-        background: var(--surface-tint-blue);
-        border-color: var(--color-primary-300);
-        margin-bottom: 0.7rem;
-      }
+      .hero-kicker { font-size: 0.72rem; margin-bottom: 0.65rem; }
       .hero-title {
-        font-size: clamp(1.78rem, 7.2vw, 2.15rem);
-        font-weight: 700;
-        line-height: 1.15;
+        font-size: clamp(1.75rem, 7.6vw, 2.15rem);
+        line-height: 1.12;
         text-wrap: balance;
-        margin-bottom: 0.7rem;
+        margin-bottom: 0.65rem;
       }
       .hero-subtitle {
-        font-size: 0.96875rem;
-        line-height: 1.55;
+        font-size: 0.9rem;
+        line-height: 1.5;
         text-wrap: balance;
         max-width: 34ch;
-        color: var(--text-heading);
-        margin-bottom: 1.15rem;
+        margin-bottom: 1.1rem;
       }
       .hero-cta {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: stretch;
-        gap: 0.65rem;
+        gap: 0.625rem;
         width: 100%;
-        margin-bottom: 1rem;
+        margin-bottom: 0.95rem;
       }
       .hero-cta a:only-child,
       .cta-buttons a:only-child {
@@ -1281,123 +1258,63 @@ interface FaqItem {
       }
       .btn-hero-primary, .btn-hero-secondary {
         width: 100%;
-        height: 44px;
+        height: 42px;
         padding: 0 0.75rem;
-        font-size: 0.925rem;
-        font-weight: 600;
+        font-size: 0.875rem;
         margin: 0;
-      }
-      .btn-hero-secondary {
-        border-width: 1.5px;
-        border-color: var(--border-strong);
       }
       .hero-spec-strip {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.5rem;
+        gap: 0.45rem;
         width: 100%;
       }
       .spec-item {
         justify-content: center;
-        padding: 0.5rem 0.55rem;
+        padding: 0.42rem 0.5rem;
         background: var(--bg-surface);
-        border: 1px solid var(--border-strong);
-        border-left-width: 3px;
+        border: 1px solid var(--border-hairline);
         border-radius: 8px;
-        font-size: 0.79rem;
-        font-weight: 600;
-        color: var(--text-heading);
+        font-size: 0.72rem;
       }
-      .spec-item:nth-child(1) { border-left-color: var(--color-primary-600); }
-      .spec-item:nth-child(3) { border-left-color: var(--color-success-text); }
-      .spec-item:nth-child(5) { border-left-color: var(--color-teal-text); }
-      .spec-item:nth-child(7) { border-left-color: var(--color-warning-text); }
       .spec-sep { display: none; }
 
-      .exam-folio {
-        border-color: var(--color-primary-200);
-        border-top-width: 2.5px;
-        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      }
-      .folio-header {
-        height: auto;
-        min-height: 38px;
-        padding: 0.5rem 0.85rem;
-        flex-wrap: wrap;
-        gap: 0.25rem 0.6rem;
-        border-bottom-color: var(--color-primary-200);
-      }
-      .folio-url { font-size: 0.78rem; font-weight: 600; color: var(--text-heading); }
-      .folio-meta { font-size: 0.78rem; font-weight: 600; color: var(--color-primary-700); }
-      .folio-q-num, .folio-q-tag { font-size: 0.78rem; font-weight: 600; }
-      .folio-body { padding: 0.95rem; gap: 0.78rem; }
-      .folio-q-text { font-size: 0.94rem; font-weight: 600; line-height: 1.45; }
-      .folio-options { gap: 0.45rem; }
-      .folio-opt {
-        padding: 0.55rem 0.72rem;
-        font-size: 0.875rem;
-        font-weight: 500;
-        color: var(--text-heading);
-        border-color: var(--border-strong);
-        gap: 0.6rem;
-      }
-      .folio-key {
-        width: 24px;
-        height: 24px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        color: var(--text-heading);
-        background: var(--bg-subtle);
-      }
-      .folio-footer { flex-direction: column; align-items: stretch; gap: 0.6rem; padding-top: 0.75rem; }
-      .folio-explanation { font-size: 0.82rem; color: var(--text-body); line-height: 1.48; }
-      .folio-score-slip { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; padding: 0.5rem 0.75rem; }
-      .slip-label { font-size: 0.76rem; color: var(--text-body); font-weight: 500; }
-      .slip-figure { font-size: 0.84rem; font-weight: 600; }
+      .folio-header { height: auto; min-height: 36px; padding: 0.45rem 0.75rem; flex-wrap: wrap; gap: 0.25rem 0.6rem; }
+      .folio-body { padding: 0.85rem; gap: 0.7rem; }
+      .folio-q-text { font-size: 0.85rem; line-height: 1.4; }
+      .folio-options { gap: 0.4rem; }
+      .folio-opt { padding: 0.48rem 0.65rem; font-size: 0.79rem; gap: 0.55rem; }
+      .folio-key { width: 22px; height: 22px; font-size: 0.7rem; }
+      .folio-footer { flex-direction: column; align-items: stretch; gap: 0.55rem; padding-top: 0.65rem; }
+      .folio-explanation { font-size: 0.76rem; }
+      .folio-score-slip { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; padding: 0.45rem 0.65rem; }
 
       .section { padding: 2.5rem 1rem; }
       .section-header { margin-bottom: 1.5rem; }
-      .section-label { font-size: 0.8rem; font-weight: 600; }
-      .section-description { font-size: 0.95rem; }
-      .features-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+      .features-grid { grid-template-columns: 1fr; gap: 0.75rem; }
       .feature-card {
         display: grid;
-        grid-template-columns: 40px minmax(0, 1fr);
+        grid-template-columns: 38px minmax(0, 1fr);
         column-gap: 0.85rem;
-        row-gap: 0.3rem;
-        padding: 1.05rem;
+        row-gap: 0.25rem;
+        padding: 1rem;
         align-items: start;
-        border-color: var(--border-strong);
-        border-left: 3px solid var(--color-primary-600);
       }
-      .feature-card:nth-child(3n+2) { border-left-color: var(--color-teal-text); }
-      .feature-card:nth-child(3n) { border-left-color: var(--color-success-text); }
-      .feature-card .feat-icon { grid-row: 1 / span 2; margin-bottom: 0; width: 40px; height: 40px; }
-      .feature-card h3 { grid-column: 2; margin: 0; font-size: 1rem; font-weight: 600; }
-      .feature-card p { grid-column: 2; font-size: 0.9rem; line-height: 1.55; }
+      .feature-card .feat-icon { grid-row: 1 / span 2; margin-bottom: 0; width: 38px; height: 38px; }
+      .feature-card h3 { grid-column: 2; margin: 0; font-size: 0.95rem; }
+      .feature-card p { grid-column: 2; font-size: 0.835rem; line-height: 1.5; }
 
-      .steps-grid { grid-template-columns: 1fr; gap: 0.85rem; }
-      .step-card { padding: 1.1rem; border-color: var(--border-strong); border-left: 3px solid var(--color-primary-600); }
-      .step-card:nth-child(2) { border-left-color: var(--color-teal-text); }
-      .step-card:nth-child(3) { border-left-color: var(--color-success-text); }
-      .step-number { margin-bottom: 0.5rem; font-weight: 600; }
-      .step-card h3 { font-size: 1rem; font-weight: 600; }
-      .step-card p { font-size: 0.9rem; }
+      .steps-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+      .step-card { padding: 1.05rem; border-left: 2px solid var(--color-primary-300); }
+      .step-number { margin-bottom: 0.5rem; }
 
-      .roles-grid { grid-template-columns: 1fr; gap: 0.9rem; }
-      .role-card { padding: 1.25rem; border-color: var(--border-strong); }
-      .role-card h3 { font-weight: 600; }
-      .role-card p, .role-bullets li { font-size: 0.9rem; }
-      .faq-item { border-color: var(--border-strong); }
-      .faq-question-title { font-size: 0.98rem; font-weight: 600; }
-      .faq-answer-body p { font-size: 0.9rem; }
+      .roles-grid { grid-template-columns: 1fr; gap: 0.85rem; }
+      .role-card { padding: 1.2rem; }
       .bottom-cta { padding: 0 1rem 2.75rem; }
-      .cta-inner { padding: 1.65rem 1.15rem; align-items: center; text-align: center; }
-      .cta-inner p { font-size: 0.95rem; }
-      .cta-buttons { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
-      .cta-buttons a { width: 100%; justify-content: center; font-weight: 600; }
+      .cta-inner { padding: 1.5rem 1.1rem; align-items: center; text-align: center; }
+      .cta-buttons { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; }
+      .cta-buttons a { width: 100%; justify-content: center; }
       .footer-container { padding-inline: 1rem; }
-      .footer-tagline, .footer-links-group a, .footer-bottom-line { font-size: 0.875rem; }
     }
   `]
 })
