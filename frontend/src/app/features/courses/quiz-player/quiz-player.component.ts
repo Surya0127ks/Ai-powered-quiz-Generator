@@ -6,12 +6,14 @@ import { QuizService } from '../../../core/services/quiz.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { copyTextToClipboard } from '../../../core/utils/clipboard';
 import { formatDurationSeconds } from '../../../core/utils/format-duration';
+import { FormattedTextComponent } from '../../../shared/components/formatted-text/formatted-text.component';
+import { UserRole } from '../../../core/models/auth.model';
 import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerItem } from '../../../core/models/quiz.model';
 
 @Component({
   selector: 'app-quiz-player',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, FormattedTextComponent],
   template: `
     <div class="quiz-container">
       <header class="quiz-header">
@@ -118,26 +120,32 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
                 }
               </div>
 
-              <h4 class="exp-question-text">{{ currentExplanationReview()!.questionText }}</h4>
+              <div class="exp-question-text">
+                <app-formatted-text [text]="currentExplanationReview()!.questionText" variant="question" />
+              </div>
 
               <div class="exp-answers-grid">
                 <div class="exp-answer-box">
                   <span class="exp-box-label">Your Answer</span>
-                  <p class="exp-box-val">{{ getOptionTexts(currentExplanationReview()!.questionId, currentExplanationReview()!.selectedOptionIds) || 'Not answered' }}</p>
+                  <div class="exp-box-val">
+                    <app-formatted-text [text]="getOptionTexts(currentExplanationReview()!.questionId, currentExplanationReview()!.selectedOptionIds) || 'Not answered'" variant="option" />
+                  </div>
                 </div>
                 @if (quiz()?.showCorrectAnswers && currentExplanationReview()!.correctOptionIds.length > 0) {
                   <div class="exp-answer-box correct">
                     <span class="exp-box-label">Correct Answer</span>
-                    <p class="exp-box-val">{{ getOptionTexts(currentExplanationReview()!.questionId, currentExplanationReview()!.correctOptionIds) }}</p>
+                    <div class="exp-box-val">
+                      <app-formatted-text [text]="getOptionTexts(currentExplanationReview()!.questionId, currentExplanationReview()!.correctOptionIds)" variant="option" />
+                    </div>
                   </div>
                 }
               </div>
 
               <div class="exp-detail-box">
                 <span class="exp-box-label">💡 Explanation</span>
-                <p class="exp-detail-text">
-                  {{ currentExplanationReview()?.explanation || 'No explanation was provided for this question.' }}
-                </p>
+                <div class="exp-detail-text">
+                  <app-formatted-text [text]="currentExplanationReview()?.explanation || 'No explanation was provided for this question.'" variant="prose" />
+                </div>
               </div>
             </div>
 
@@ -208,10 +216,10 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
       } @else if (result()) {
         <!-- Score Result View -->
         <div class="result-card saas-card">
-          <div class="result-badge" [class.passed]="quiz()?.showResultsAfterSubmission === false || result()?.isPassed">
-            <span class="badge-icon">{{ quiz()?.showResultsAfterSubmission === false ? '✅' : (result()?.isPassed ? '🏆' : '📘') }}</span>
+          <div class="result-badge" [class.passed]="!canViewSubmittedResult() || quiz()?.showResultsAfterSubmission === false || result()?.isPassed">
+            <span class="badge-icon">{{ !canViewSubmittedResult() || quiz()?.showResultsAfterSubmission === false ? '✅' : (result()?.isPassed ? '🏆' : '📘') }}</span>
             <h2>
-              @if (quiz()?.showResultsAfterSubmission === false) {
+              @if (!canViewSubmittedResult() || quiz()?.showResultsAfterSubmission === false) {
                 Assessment Submitted Successfully
               } @else if (result()?.isPassed) {
                 Congratulations! You Passed
@@ -220,7 +228,11 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
               }
             </h2>
 
-            @if (quiz()?.showResultsAfterSubmission !== false) {
+            @if (!canViewSubmittedResult()) {
+              <p class="score-summary">
+                Your responses have been securely saved. Your score and detailed result will appear once you sign in with a <strong>Student / Learner</strong> account.
+              </p>
+            } @else if (quiz()?.showResultsAfterSubmission !== false) {
               <div class="score-display">
                 <span class="score-num">{{ result()?.scorePercentage }}%</span>
                 <span class="score-sub">
@@ -238,7 +250,7 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
           </div>
 
           <!-- Certificate Banner -->
-          @if (result()?.isPassed && quiz()?.enableCertificate) {
+          @if (canViewSubmittedResult() && result()?.isPassed && quiz()?.enableCertificate) {
             @if (quiz()?.certificateForTopperOnly && !result()?.certificateNumber) {
               <div class="cert-award-banner margin-top mb-3" style="background: #FFFBEB; border-color: #FBBF24;">
                 <div class="cert-award-info">
@@ -280,7 +292,7 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
           }
 
           <!-- Detailed Post-Quiz Results -->
-          @if (quiz()?.showResultsAfterSubmission !== false && result()?.reviews?.length) {
+          @if (canViewSubmittedResult() && quiz()?.showResultsAfterSubmission !== false && result()?.reviews?.length) {
             <div class="detailed-results margin-top">
               <div class="detailed-results-header">
                 <div>
@@ -307,12 +319,20 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
                       </span>
                     </div>
 
-                    <p class="q-text">{{ review.questionText }}</p>
+                    <div class="q-text">
+                      <app-formatted-text [text]="review.questionText" variant="question" />
+                    </div>
 
                     <div class="review-answer-meta">
-                      <span><strong>Your Answer:</strong> {{ getOptionTexts(review.questionId, review.selectedOptionIds) || 'Not answered' }}</span>
+                      <div class="review-answer-row">
+                        <strong>Your Answer:</strong>
+                        <app-formatted-text [text]="getOptionTexts(review.questionId, review.selectedOptionIds) || 'Not answered'" variant="option" />
+                      </div>
                       @if (quiz()?.showCorrectAnswers && review.correctOptionIds.length > 0) {
-                        <span><strong>Correct Answer:</strong> {{ getOptionTexts(review.questionId, review.correctOptionIds) }}</span>
+                        <div class="review-answer-row">
+                          <strong>Correct Answer:</strong>
+                          <app-formatted-text [text]="getOptionTexts(review.questionId, review.correctOptionIds)" variant="option" />
+                        </div>
                       }
                     </div>
 
@@ -328,21 +348,31 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
           }
 
           <div class="result-actions margin-top print-hide">
-            @if (quiz()?.showResultsAfterSubmission !== false && result()?.reviews?.length) {
-              <button type="button" (click)="openExplanationModal(0)" class="btn btn-ai">View Answer Explanations</button>
-            }
-            <button onclick="window.print()" class="btn btn-outline">Print Scorecard</button>
-            @if (!isPublicMode) {
-              <button (click)="retakeQuiz()" class="btn btn-primary">{{ isEducatorOwner() ? 'Retake Preview' : 'Retake Quiz' }}</button>
-              @if (isEducatorOwner()) {
-                <a [routerLink]="['/quiz', quiz()?.id, 'edit']" class="btn btn-secondary">Edit Quiz</a>
-                <a routerLink="/my-quizzes" class="btn btn-outline">Back to My Quizzes →</a>
-              } @else {
-                <a routerLink="/dashboard" class="btn btn-outline">Return to Dashboard →</a>
-              }
+            @if (!canViewSubmittedResult()) {
+              <button type="button" (click)="goToStudentPortal('login')" class="btn btn-primary">
+                Sign in as Student to View Result
+              </button>
+              <button type="button" (click)="goToStudentPortal('register')" class="btn btn-outline">
+                Create Student Account
+              </button>
+              <a routerLink="/" class="btn btn-outline">Go to Homepage →</a>
             } @else {
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin: 0 0 1rem;">Your response has been recorded. You may now close this window.</p>
-              <a href="/" class="btn btn-primary">Go to Homepage →</a>
+              @if (quiz()?.showResultsAfterSubmission !== false && result()?.reviews?.length) {
+                <button type="button" (click)="openExplanationModal(0)" class="btn btn-ai">View Answer Explanations</button>
+              }
+              <button onclick="window.print()" class="btn btn-outline">Print Scorecard</button>
+              @if (!isPublicMode) {
+                <button (click)="retakeQuiz()" class="btn btn-primary">{{ isEducatorOwner() ? 'Retake Preview' : 'Retake Quiz' }}</button>
+                @if (isEducatorOwner()) {
+                  <a [routerLink]="['/quiz', quiz()?.id, 'edit']" class="btn btn-secondary">Edit Quiz</a>
+                  <a routerLink="/my-quizzes" class="btn btn-outline">Back to My Quizzes →</a>
+                } @else {
+                  <a routerLink="/dashboard" class="btn btn-outline">Return to Dashboard →</a>
+                }
+              } @else {
+                <a routerLink="/student/progress" class="btn btn-primary">View Attempt History →</a>
+                <a routerLink="/" class="btn btn-outline">Go to Homepage →</a>
+              }
             }
           </div>
         </div>
@@ -546,7 +576,9 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
                 <span class="q-points">{{ currentQuestion()?.points }} {{ currentQuestion()?.points === 1 ? 'Point' : 'Points' }}</span>
               </div>
 
-              <h3 class="question-title">{{ currentQuestion()?.questionText }}</h3>
+              <div class="question-title">
+                <app-formatted-text [text]="currentQuestion()?.questionText" variant="question" />
+              </div>
 
               <!-- Options Selection -->
               <div class="options-list">
@@ -561,7 +593,9 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
                       [checked]="isOptionSelected(currentQuestion()!.id, opt.id)"
                       (change)="selectOption(currentQuestion()!.id, opt.id, currentQuestion()!.type)"
                     />
-                    <span class="opt-text">{{ opt.optionText }}</span>
+                    <span class="opt-text">
+                      <app-formatted-text [text]="opt.optionText" variant="option" />
+                    </span>
                   </label>
                 }
               </div>
@@ -783,18 +817,18 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
     .q-nav-tab.active { background: var(--color-primary-600) !important; color: #ffffff !important; border-color: var(--color-primary-600) !important; }
     .q-nav-tab.answered:not(.active) { border-color: var(--color-success-border); color: var(--color-success) !important; background: var(--color-success-bg); }
 
-    .question-body { text-align: left; }
-    .q-meta { display: flex; gap: 0.75rem; align-items: center; margin-bottom: 0.75rem; }
+    .question-body { text-align: left; min-width: 0; max-width: 100%; }
+    .q-meta { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.75rem; }
     .q-points { color: var(--text-muted) !important; font-size: 0.8rem; font-weight: 700; }
-    .question-title { font-size: 1.25rem; font-weight: 800; color: var(--text-primary) !important; margin: 0 0 1.5rem 0; line-height: 1.4; text-align: left; }
+    .question-title { margin: 0 0 1.35rem 0; min-width: 0; max-width: 100%; text-align: left; }
     
-    .options-list { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2rem; }
+    .options-list { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 2rem; min-width: 0; }
     .option-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: flex-start;
-      gap: 1.0rem;
-      padding: 1.1rem 1.35rem;
+      gap: 0.9rem;
+      padding: 1rem 1.25rem;
       border-radius: var(--radius-lg);
       background: var(--bg-surface);
       border: 1.5px solid var(--border-hairline);
@@ -802,6 +836,7 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
       text-align: left;
       transition: all 0.15s ease;
       width: 100%;
+      min-width: 0;
       &:hover {
         border-color: var(--color-primary-200);
         background: var(--color-primary-50);
@@ -814,7 +849,7 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
       accent-color: var(--color-primary-600);
       flex-shrink: 0;
       cursor: pointer;
-      margin: 0;
+      margin: 2px 0 0 0;
     }
     .option-item.selected {
       background: var(--color-primary-50) !important;
@@ -823,12 +858,10 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
       box-shadow: 0 2px 8px rgba(79, 70, 229, 0.1);
     }
     .opt-text {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--text-primary) !important;
-      text-align: left !important;
-      line-height: 1.4;
       flex-grow: 1;
+      min-width: 0;
+      max-width: 100%;
+      text-align: left !important;
     }
     .quiz-footer { display: flex; justify-content: space-between; align-items: center; }
 
@@ -879,8 +912,9 @@ import { AnswerReviewItem, QuestionType, Quiz, QuizAttemptResult, StudentAnswerI
     .review-item.incorrect { border-left-color: var(--color-danger); background: var(--color-danger-bg); }
     .review-header { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.8rem; font-weight: 800; color: var(--text-muted) !important; margin-bottom: 0.4rem; }
     .review-header-left { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-    .q-text { color: var(--text-primary) !important; font-weight: 700; margin: 0.25rem 0 0.6rem; line-height: 1.45; }
-    .review-answer-meta { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.875rem; color: var(--text-secondary) !important; margin-bottom: 0.75rem; }
+    .q-text { color: var(--text-primary) !important; font-weight: 700; margin: 0.25rem 0 0.6rem; line-height: 1.45; min-width: 0; }
+    .review-answer-meta { display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.875rem; color: var(--text-secondary) !important; margin-bottom: 0.75rem; min-width: 0; }
+    .review-answer-row { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
     .review-actions-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
     /* Explanation Popup Modal */
@@ -1091,9 +1125,13 @@ export class QuizPlayerComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const defaultName = `${this.authService.currentUser()?.firstName || ''} ${this.authService.currentUser()?.lastName || ''}`.trim();
+    const currentUser = this.authService.currentUser();
+    const defaultName = `${currentUser?.firstName || ''} ${currentUser?.lastName || ''}`.trim();
     if (defaultName) {
       this.studentDetails.studentName = defaultName;
+    }
+    if (currentUser?.email) {
+      this.studentDetails.email = currentUser.email;
     }
     
     // Check if it's public route OR if the user is not logged in (to allow public submission if they just copy the internal link)
@@ -1232,6 +1270,37 @@ export class QuizPlayerComponent implements OnInit, OnDestroy {
     const q = this.quiz();
     const user = this.authService.currentUser();
     return !this.isPublicMode && !!q?.createdByUserId && !!user?.id && q.createdByUserId === user.id && this.authService.userRole() !== 3;
+  }
+
+  canViewSubmittedResult(): boolean {
+    const res = this.result();
+    if (!res || res.resultsHiddenUntilStudentLogin) {
+      return false;
+    }
+    if (this.isPublicMode) {
+      return this.authService.isAuthenticated() && this.authService.userRole() === UserRole.Student;
+    }
+    return true;
+  }
+
+  goToStudentPortal(mode: 'login' | 'register'): void {
+    const email = (this.studentDetails.email || '').trim();
+    if (this.authService.isAuthenticated() && this.authService.userRole() !== UserRole.Student) {
+      this.authService.logout();
+    }
+    if (mode === 'register') {
+      this.router.navigate(['/auth/register'], {
+        queryParams: {
+          role: 'student',
+          returnUrl: '/student/progress',
+          ...(email ? { email } : {})
+        }
+      });
+    } else {
+      this.router.navigate(['/auth/login'], {
+        queryParams: { returnUrl: '/student/progress' }
+      });
+    }
   }
 
   retryLoad(): void {
@@ -1514,10 +1583,11 @@ export class QuizPlayerComponent implements OnInit, OnDestroy {
     if (!optionIds || optionIds.length === 0) return '';
     const question = this.quiz()?.questions?.find(q => q.id === questionId);
     if (!question) return '';
-    return optionIds
+    const texts = optionIds
       .map(id => question.options.find(o => o.id === id)?.optionText)
-      .filter((text): text is string => !!text)
-      .join(', ');
+      .filter((text): text is string => !!text);
+    const hasMultilineOrFence = texts.some(t => t.includes('\n') || t.includes('```'));
+    return texts.join(hasMultilineOrFence ? '\n' : ', ');
   }
 
   getShareableUrl(): string {

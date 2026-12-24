@@ -22,7 +22,8 @@ public record SubmitQuizAttemptCommand(
     int FocusLostCount = 0,
     bool IsDisqualified = false,
     string? DisqualificationReason = null,
-    int? TimeTakenSeconds = null
+    int? TimeTakenSeconds = null,
+    bool IsPublicSubmission = false
 ) : IRequest<Result<QuizAttemptResultDto>>;
 
 public class SubmitQuizAttemptCommandValidator : AbstractValidator<SubmitQuizAttemptCommand>
@@ -367,21 +368,52 @@ public class SubmitQuizAttemptCommandHandler : IRequestHandler<SubmitQuizAttempt
             }
         }
 
-        var resultDto = new QuizAttemptResultDto(
-            attempt.Id,
-            attempt.QuizId,
-            scorePercentage,
-            totalEarnedPoints,
-            totalPossiblePoints,
-            isPassed,
-            attempt.SubmittedAtUtc.Value.UtcDateTime,
-            reviews,
-            certificateNumber,
-            isCapReached,
-            quiz.MaxStudents,
-            quiz.LimitExtensionCount,
-            attempt.TimeTakenSeconds
-        );
+        UserRole? callerRole = userId.HasValue
+            ? await _context.Users
+                .AsNoTracking()
+                .Where(u => u.Id == userId.Value)
+                .Select(u => (UserRole?)u.Role)
+                .FirstOrDefaultAsync(cancellationToken)
+            : null;
+
+        // Public link attempts reveal detailed results only when the participant is signed in as a Student / Learner.
+        bool allowImmediateResult = request.IsPublicSubmission
+            ? callerRole == UserRole.Student
+            : (isQuizOwner || (userId.HasValue && (callerRole == null || callerRole == UserRole.Student)));
+
+        var resultDto = allowImmediateResult
+            ? new QuizAttemptResultDto(
+                attempt.Id,
+                attempt.QuizId,
+                scorePercentage,
+                totalEarnedPoints,
+                totalPossiblePoints,
+                isPassed,
+                attempt.SubmittedAtUtc.Value.UtcDateTime,
+                reviews,
+                certificateNumber,
+                isCapReached,
+                quiz.MaxStudents,
+                quiz.LimitExtensionCount,
+                attempt.TimeTakenSeconds,
+                ResultsHiddenUntilStudentLogin: false
+            )
+            : new QuizAttemptResultDto(
+                attempt.Id,
+                attempt.QuizId,
+                ScorePercentage: 0,
+                TotalPointsEarned: 0m,
+                TotalPossiblePoints: 0,
+                IsPassed: false,
+                SubmittedAtUtc: attempt.SubmittedAtUtc.Value.UtcDateTime,
+                Reviews: new List<AnswerReviewItemDto>(),
+                CertificateNumber: null,
+                IsCapReached: isCapReached,
+                MaxStudents: quiz.MaxStudents,
+                LimitExtensionCount: quiz.LimitExtensionCount,
+                TimeTakenSeconds: attempt.TimeTakenSeconds,
+                ResultsHiddenUntilStudentLogin: true
+            );
 
         return Result.Success(resultDto);
     }

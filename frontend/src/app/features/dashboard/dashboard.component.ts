@@ -5,13 +5,14 @@ import { AuthService } from '../../core/services/auth.service';
 import { QuizService } from '../../core/services/quiz.service';
 import { copyTextToClipboard } from '../../core/utils/clipboard';
 import { formatDurationSeconds } from '../../core/utils/format-duration';
+import { FormattedTextComponent } from '../../shared/components/formatted-text/formatted-text.component';
 import { UserRole } from '../../core/models/auth.model';
 import { UserQuizDashboardSummary, UserAttemptItem, UserQuizItem, QuizLeaderboardItem, AdminAttemptDetails } from '../../core/models/quiz.model';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, FormattedTextComponent],
   template: `
     <div class="dashboard-layout">
       <!-- Overview Header -->
@@ -123,7 +124,9 @@ import { UserQuizDashboardSummary, UserAttemptItem, UserQuizItem, QuizLeaderboar
                         @if (q.tag) {
                           <span class="sc-q-tag">{{ q.tag }}</span>
                         }
-                        <span class="sc-q-text">{{ q.questionText }}</span>
+                        <div class="sc-q-text">
+                          <app-formatted-text [text]="q.questionText" variant="question" />
+                        </div>
                         <span class="sc-q-points">{{ q.pointsEarned }} / {{ q.points }} pts</span>
                       </div>
                       
@@ -141,7 +144,9 @@ import { UserQuizDashboardSummary, UserAttemptItem, UserQuizItem, QuizLeaderboar
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/></svg>
                               }
                             </div>
-                            <div class="sc-opt-text">{{ opt.optionText }}</div>
+                            <div class="sc-opt-text">
+                              <app-formatted-text [text]="opt.optionText" variant="option" />
+                            </div>
                             @if (q.selectedOptionIds.includes(opt.optionId)) {
                               <span class="sc-opt-badge student-choice">Student Answer</span>
                             }
@@ -153,7 +158,8 @@ import { UserQuizDashboardSummary, UserAttemptItem, UserQuizItem, QuizLeaderboar
                       </div>
                       @if (q.explanation && q.explanation.trim() !== '') {
                         <div class="sc-q-explanation">
-                          <strong>Explanation:</strong> {{ q.explanation }}
+                          <strong>Explanation:</strong>
+                          <app-formatted-text [text]="q.explanation" variant="prose" />
                         </div>
                       }
                     </div>
@@ -1416,6 +1422,7 @@ import { UserQuizDashboardSummary, UserAttemptItem, UserQuizItem, QuizLeaderboar
     }
     .sc-opt-text {
       flex: 1;
+      min-width: 0;
       font-size: 0.92rem;
       color: var(--text-body);
     }

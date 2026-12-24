@@ -6,6 +6,7 @@ import { QuizService } from '../../../core/services/quiz.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { copyTextToClipboard } from '../../../core/utils/clipboard';
 import { formatDurationSeconds } from '../../../core/utils/format-duration';
+import { FormattedTextComponent } from '../../../shared/components/formatted-text/formatted-text.component';
 import {
   AdminAttemptDetails,
   QuizLeaderboardItem,
@@ -18,7 +19,7 @@ type StatusFilter = 'all' | 'published' | 'draft';
 @Component({
   selector: 'app-my-quizzes',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, FormattedTextComponent],
   template: `
     <div class="my-quizzes-layout">
       <!-- Page Header -->
@@ -383,13 +384,17 @@ type StatusFilter = 'all' | 'published' | 'draft';
                   <div class="sc-question-item" [class.correct]="q.isCorrect" [class.incorrect]="!q.isCorrect">
                     <div class="sc-q-header">
                       <span class="sc-q-num mono-num">Q{{ i + 1 }}</span>
-                      <span class="sc-q-text">{{ q.questionText }}</span>
+                      <div class="sc-q-text">
+                        <app-formatted-text [text]="q.questionText" variant="question" />
+                      </div>
                       <span class="sc-q-pts mono-num">{{ q.pointsEarned }}/{{ q.points }} pts</span>
                     </div>
                     <div class="sc-options-list">
                       @for (opt of q.options; track opt.optionId) {
                         <div class="sc-option" [class.is-correct]="opt.isCorrect" [class.is-selected]="q.selectedOptionIds.includes(opt.optionId)">
-                          <span>{{ opt.optionText }}</span>
+                          <div class="sc-opt-text">
+                            <app-formatted-text [text]="opt.optionText" variant="option" />
+                          </div>
                           <div class="sc-badges">
                             @if (q.selectedOptionIds.includes(opt.optionId)) {
                               <span class="sc-chip selected-chip">Selected</span>
@@ -402,7 +407,10 @@ type StatusFilter = 'all' | 'published' | 'draft';
                       }
                     </div>
                     @if (q.explanation) {
-                      <p class="sc-explanation"><strong>Explanation:</strong> {{ q.explanation }}</p>
+                      <div class="sc-explanation">
+                        <strong>Explanation:</strong>
+                        <app-formatted-text [text]="q.explanation" variant="prose" />
+                      </div>
                     }
                   </div>
                 }
@@ -764,6 +772,7 @@ type StatusFilter = 'all' | 'published' | 'draft';
     .sc-q-header { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.65rem; flex-wrap: wrap; }
     .sc-q-num { font-size: 0.75rem; padding: 0.15rem 0.45rem; border-radius: 5px; background: var(--color-primary-50); color: var(--color-primary-700); }
     .sc-q-text { flex: 1; min-width: 180px; font-weight: 500; color: var(--text-heading); }
+    .sc-opt-text { flex: 1; min-width: 0; }
     .sc-q-pts { font-size: 0.8rem; color: var(--text-muted); }
     .sc-options-list { display: flex; flex-direction: column; gap: 0.4rem; }
     .sc-option {

@@ -138,6 +138,7 @@ export interface QuizAttemptResult {
   maxStudents?: number;
   limitExtensionCount?: number;
   timeTakenSeconds?: number;
+  resultsHiddenUntilStudentLogin?: boolean;
 }
 
 export interface UserQuizItem {

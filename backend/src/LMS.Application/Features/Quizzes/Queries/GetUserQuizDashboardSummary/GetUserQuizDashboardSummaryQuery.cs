@@ -33,10 +33,14 @@ public class GetUserQuizDashboardSummaryQueryHandler : IRequestHandler<GetUserQu
 
         var createdQuizIds = createdQuizzes.Select(q => q.Id).ToList();
 
-        bool isStudentCreator = await _context.Users
+        var currentUser = await _context.Users
+            .AsNoTracking()
             .Where(u => u.Id == request.UserId)
-            .Select(u => u.Role == UserRole.Student)
+            .Select(u => new { u.Email, u.Role })
             .FirstOrDefaultAsync(cancellationToken);
+
+        bool isStudentCreator = currentUser?.Role == UserRole.Student;
+        string? normalizedUserEmail = currentUser?.Email?.Trim().ToLowerInvariant();
 
         // Attempts on quizzes created by user (students track self-attempts; instructors track external student submissions)
         var attemptsOnUserQuizzes = await _context.QuizAttempts
@@ -78,10 +82,14 @@ public class GetUserQuizDashboardSummaryQueryHandler : IRequestHandler<GetUserQu
             ));
         }
 
-        // 2. Attempts taken by user
+        // 2. Attempts taken by user (plus public-link attempts linked via student's verified account email)
         var userAttempts = await _context.QuizAttempts
             .Include(qa => qa.Quiz)
-            .Where(qa => qa.UserId == request.UserId)
+            .Where(qa => qa.UserId == request.UserId ||
+                (isStudentCreator &&
+                 qa.UserId == null &&
+                 !string.IsNullOrEmpty(normalizedUserEmail) &&
+                 qa.Email == normalizedUserEmail))
             .OrderByDescending(qa => qa.SubmittedAtUtc ?? qa.StartedAtUtc)
             .ToListAsync(cancellationToken);
 

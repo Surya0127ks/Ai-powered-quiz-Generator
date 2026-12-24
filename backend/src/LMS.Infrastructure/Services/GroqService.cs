@@ -320,7 +320,7 @@ public class GroqService : IGroqService
             Rules:
             - Strictly match requested difficulty (Easy=basic concepts/definitions, Medium=applied understanding, Hard=deep scenarios/edge cases, Mixed=30% Easy / 40% Medium / 30% Hard).
             - SingleChoice: exactly 4 options with exactly 1 isCorrect=true. TrueFalse: "True" and "False" with 1 isCorrect=true.
-            - Programming/CS: include code snippets, output prediction, syntax, and best-practice questions.
+            - Programming/CS: include code snippets, output prediction, syntax, and best-practice questions. Wrap multi-line code in fenced markdown blocks (e.g. ```python\nline1\n    line2\n```) with clear newlines and indentation, and wrap inline code/identifiers in single backticks (`expr`).
             - Every question and answer must be factually verified. Output raw JSON only.
             """;
 

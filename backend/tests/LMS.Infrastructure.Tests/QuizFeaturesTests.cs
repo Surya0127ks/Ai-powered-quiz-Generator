@@ -615,6 +615,149 @@ public class QuizFeaturesTests
         otherScorecard.IsSuccess.Should().BeFalse();
     }
 
+    [Fact]
+    public async Task PublicLinkSubmission_ShouldHideResultUntilStudentLogin_AndLinkByEmailAfterStudentSignIn()
+    {
+        await using var db = CreateInMemoryDbContext();
+        var tenantId = Guid.NewGuid();
+        var teacherId = Guid.NewGuid();
+        var studentUserId = Guid.NewGuid();
+        const string studentEmail = "learner.test@example.com";
+
+        db.Users.AddRange(
+            new User
+            {
+                Id = teacherId,
+                TenantId = tenantId,
+                Email = "teacher@example.com",
+                FirstName = "Priya",
+                LastName = "Verma",
+                PasswordHash = "hash",
+                Role = UserRole.Instructor
+            },
+            new User
+            {
+                Id = studentUserId,
+                TenantId = tenantId,
+                Email = studentEmail,
+                FirstName = "Rohan",
+                LastName = "Das",
+                PasswordHash = "hash",
+                Role = UserRole.Student
+            });
+        await db.SaveChangesAsync();
+
+        var teacherUser = new Mock<ICurrentUserService>();
+        teacherUser.Setup(u => u.UserId).Returns(teacherId);
+        var tenant = new Mock<ITenantContext>();
+        tenant.Setup(t => t.TenantId).Returns(tenantId);
+
+        var createdQuiz = await new CreateQuizCommandHandler(db, tenant.Object, teacherUser.Object).Handle(new CreateQuizCommand(
+            LessonId: null,
+            Title: "Python Loops Quiz",
+            Description: null,
+            Category: "Python",
+            Difficulty: "Medium",
+            IsPublished: true,
+            PassingScorePercentage: 50,
+            TimeLimitMinutes: 10,
+            MaxAttempts: null,
+            NegativeMarkingPoints: null,
+            ShuffleQuestions: false,
+            ShuffleOptions: false,
+            ExpiryDateUtc: null,
+            EnableCertificate: true,
+            CertificateForTopperOnly: false,
+            AutoSubmit: true,
+            ShowResultsAfterSubmission: true,
+            ShowCorrectAnswers: true,
+            TotalMarks: 1,
+            WelcomeMessage: null,
+            Instructions: null,
+            Questions: new List<CreateQuizQuestionDto>
+            {
+                new("```python\nprint(2 * 3)\n```", QuestionType.SingleChoice, 1, "Multiplication returns 6.", new List<CreateQuizOptionDto>
+                {
+                    new("6", true),
+                    new("5", false)
+                })
+            },
+            MaxStudents: 25
+        ), CancellationToken.None);
+
+        createdQuiz.IsSuccess.Should().BeTrue();
+        var quiz = createdQuiz.Value!;
+        var q = quiz.Questions[0];
+        var correctOptionId = q.Options.First(o => o.IsCorrect == true).Id;
+
+        // 1. Anonymous user submits via public link -> response hides results, while DB stores actual score for Teacher
+        var anonUser = new Mock<ICurrentUserService>();
+        anonUser.Setup(u => u.UserId).Returns((Guid?)null);
+
+        var anonSubmit = await new SubmitQuizAttemptCommandHandler(db, tenant.Object, anonUser.Object).Handle(
+            new SubmitQuizAttemptCommand(
+                quiz.Id,
+                new List<StudentAnswerItemDto> { new(q.Id, correctOptionId, new List<Guid> { correctOptionId }) },
+                StudentName: "Rohan Das",
+                Email: studentEmail,
+                TimeTakenSeconds: 40,
+                IsPublicSubmission: true
+            ),
+            CancellationToken.None);
+
+        anonSubmit.IsSuccess.Should().BeTrue();
+        anonSubmit.Value!.ResultsHiddenUntilStudentLogin.Should().BeTrue();
+        anonSubmit.Value.ScorePercentage.Should().Be(0);
+        anonSubmit.Value.IsPassed.Should().BeFalse();
+        anonSubmit.Value.Reviews.Should().BeEmpty();
+        anonSubmit.Value.CertificateNumber.Should().BeNull();
+
+        // Teacher still sees the real graded submission in leaderboard
+        var teacherLeaderboard = await new GetQuizLeaderboardQueryHandler(db, teacherUser.Object)
+            .Handle(new GetQuizLeaderboardQuery(quiz.Id), CancellationToken.None);
+        teacherLeaderboard.IsSuccess.Should().BeTrue();
+        teacherLeaderboard.Value.Should().ContainSingle(x => x.ScorePercentage == 100 && x.IsPassed);
+
+        // Once the learner logs in as a Student with that email, their dashboard summary includes the public attempt
+        var studentDashboard = await new GetUserQuizDashboardSummaryQueryHandler(db)
+            .Handle(new GetUserQuizDashboardSummaryQuery(studentUserId), CancellationToken.None);
+        studentDashboard.IsSuccess.Should().BeTrue();
+        studentDashboard.Value!.MyAttempts.Should().ContainSingle(a => a.QuizId == quiz.Id && a.ScorePercentage == 100 && a.IsPassed);
+
+        // 2. Logged-in Teacher opening the shared public link also has results hidden
+        var teacherPublicSubmit = await new SubmitQuizAttemptCommandHandler(db, tenant.Object, teacherUser.Object).Handle(
+            new SubmitQuizAttemptCommand(
+                quiz.Id,
+                new List<StudentAnswerItemDto> { new(q.Id, correctOptionId, new List<Guid> { correctOptionId }) },
+                StudentName: "Priya Verma",
+                Email: "teacher@example.com",
+                IsPublicSubmission: true
+            ),
+            CancellationToken.None);
+
+        teacherPublicSubmit.IsSuccess.Should().BeTrue();
+        teacherPublicSubmit.Value!.ResultsHiddenUntilStudentLogin.Should().BeTrue();
+
+        // 3. Logged-in Student submitting directly sees the result immediately
+        var studentUser = new Mock<ICurrentUserService>();
+        studentUser.Setup(u => u.UserId).Returns(studentUserId);
+        var studentPublicSubmit = await new SubmitQuizAttemptCommandHandler(db, tenant.Object, studentUser.Object).Handle(
+            new SubmitQuizAttemptCommand(
+                quiz.Id,
+                new List<StudentAnswerItemDto> { new(q.Id, correctOptionId, new List<Guid> { correctOptionId }) },
+                StudentName: "Rohan Das",
+                Email: studentEmail,
+                IsPublicSubmission: true
+            ),
+            CancellationToken.None);
+
+        studentPublicSubmit.IsSuccess.Should().BeTrue();
+        studentPublicSubmit.Value!.ResultsHiddenUntilStudentLogin.Should().BeFalse();
+        studentPublicSubmit.Value.ScorePercentage.Should().Be(100);
+        studentPublicSubmit.Value.IsPassed.Should().BeTrue();
+        studentPublicSubmit.Value.Reviews.Should().ContainSingle();
+    }
+
     private static ApplicationDbContext CreateInMemoryDbContext()
     {
         var options = new DbContextOptionsBuilder<ApplicationDbContext>()

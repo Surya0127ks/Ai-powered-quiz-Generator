@@ -1,7 +1,7 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { UserRole } from '../../../core/models/auth.model';
 
@@ -299,14 +299,16 @@ import { UserRole } from '../../../core/models/auth.model';
     }
   `]
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
   readonly UserRole = UserRole;
   readonly isLoading = signal(false);
   readonly errorMessage = signal<string | null>(null);
+  private returnUrl: string = '/dashboard';
 
   readonly registerForm = this.fb.group({
     role: [UserRole.Student, Validators.required],
@@ -317,6 +319,21 @@ export class RegisterComponent {
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(8)]]
   });
+
+  ngOnInit(): void {
+    const qp = this.route.snapshot.queryParams;
+    if (qp['returnUrl']) {
+      this.returnUrl = qp['returnUrl'];
+    }
+    if (qp['email']) {
+      this.registerForm.patchValue({ email: String(qp['email']).trim() });
+    }
+    if (qp['role'] === 'teacher' || qp['role'] === 'instructor') {
+      this.registerForm.patchValue({ role: UserRole.Instructor });
+    } else if (qp['role'] === 'student') {
+      this.registerForm.patchValue({ role: UserRole.Student });
+    }
+  }
 
   onSubmit(): void {
     if (this.registerForm.invalid) {
@@ -347,7 +364,7 @@ export class RegisterComponent {
     }).subscribe({
       next: () => {
         this.isLoading.set(false);
-        this.router.navigate(['/dashboard']);
+        this.router.navigateByUrl(this.returnUrl);
       },
       error: (err) => {
         this.isLoading.set(false);

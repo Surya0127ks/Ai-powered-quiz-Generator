@@ -126,7 +126,8 @@ public record QuizAttemptResultDto(
     bool IsCapReached = false,
     int MaxStudents = 15,
     int LimitExtensionCount = 0,
-    int? TimeTakenSeconds = null
+    int? TimeTakenSeconds = null,
+    bool ResultsHiddenUntilStudentLogin = false
 );
 
 public record AnswerReviewItemDto(

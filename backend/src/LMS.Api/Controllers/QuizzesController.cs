@@ -407,7 +407,8 @@ public class QuizzesController : ApiControllerBase
             dto.FocusLostCount,
             dto.IsDisqualified,
             dto.DisqualificationReason,
-            dto.TimeTakenSeconds
+            dto.TimeTakenSeconds,
+            IsPublicSubmission: true
         );
         var result = await Mediator.Send(command, cancellationToken);
 

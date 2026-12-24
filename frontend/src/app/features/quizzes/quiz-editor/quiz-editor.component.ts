@@ -5,12 +5,13 @@ import { Router, RouterLink, ActivatedRoute } from '@angular/router';
 import { QuizService } from '../../../core/services/quiz.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { QuestionBankService, DomainTopicItem, SubTopicItem } from '../../../core/services/question-bank.service';
+import { FormattedTextComponent } from '../../../shared/components/formatted-text/formatted-text.component';
 import { QuestionType, CreateQuizQuestionItem } from '../../../core/models/quiz.model';
 
 @Component({
   selector: 'app-quiz-editor',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterLink, FormattedTextComponent],
   template: `
     <div class="creator-container">
       <header class="creator-header">
@@ -216,19 +217,40 @@ import { QuestionType, CreateQuizQuestionItem } from '../../../core/models/quiz.
                       <span class="q-tag-pill">🏷️ {{ qGroup.get('tag')?.value }}</span>
                     }
                   </div>
-                  @if (questionsArray.length > 1) {
-                    <button type="button" (click)="removeQuestion(qIdx)" class="btn-remove">Delete</button>
-                  }
+                  <div class="q-header-actions">
+                    <button type="button" (click)="insertCodeSnippet(qIdx)" class="btn-code-tool" title="Insert a formatted code block">
+                      &lt;/&gt; Code block
+                    </button>
+                    <button
+                      type="button"
+                      (click)="toggleQuestionPreview(qGroup)"
+                      class="btn-code-tool"
+                      [class.active]="isQuestionPreviewVisible(qGroup)"
+                    >
+                      {{ isQuestionPreviewVisible(qGroup) ? 'Hide preview' : 'Preview' }}
+                    </button>
+                    @if (questionsArray.length > 1) {
+                      <button type="button" (click)="removeQuestion(qIdx)" class="btn-remove">Delete</button>
+                    }
+                  </div>
                 </div>
 
                 <div class="form-group">
-                  <input
-                    type="text"
+                  <textarea
                     formControlName="questionText"
-                    placeholder="Enter question statement here..."
-                    class="input-control font-weight-bold"
-                  />
+                    [rows]="getQuestionRows(qGroup.get('questionText')?.value)"
+                    placeholder="Enter question statement here, or use the Code block button for code..."
+                    class="input-control textarea-control question-statement-textarea"
+                    [class.is-code-input]="looksLikeCodeText(qGroup.get('questionText')?.value)"
+                  ></textarea>
                 </div>
+
+                @if (isQuestionPreviewVisible(qGroup) && qGroup.get('questionText')?.value) {
+                  <div class="q-preview-box">
+                    <span class="q-preview-label">Student view preview</span>
+                    <app-formatted-text [text]="qGroup.get('questionText')?.value" variant="question" />
+                  </div>
+                }
 
                 <div class="form-grid-3 margin-top-sm">
                   <div class="form-group">
@@ -263,12 +285,12 @@ import { QuestionType, CreateQuizQuestionItem } from '../../../core/models/quiz.
 
                 <div class="form-group margin-top-sm">
                   <label>Explanation / Answer Key Notes</label>
-                  <input
-                    type="text"
+                  <textarea
                     formControlName="explanation"
+                    rows="2"
                     placeholder="Explanation shown to participants after submission..."
-                    class="input-control"
-                  />
+                    class="input-control textarea-control"
+                  ></textarea>
                 </div>
 
                 <!-- Answer Options -->
@@ -289,12 +311,13 @@ import { QuestionType, CreateQuizQuestionItem } from '../../../core/models/quiz.
                           title="Mark as correct answer"
                           class="check-control"
                         />
-                        <input
-                          type="text"
+                        <textarea
                           formControlName="optionText"
+                          [rows]="getOptionRows(optGroup.get('optionText')?.value)"
                           placeholder="Option {{ oIdx + 1 }} text..."
-                          class="input-control option-input"
-                        />
+                          class="input-control option-input option-textarea"
+                          [class.is-code-input]="looksLikeCodeText(optGroup.get('optionText')?.value)"
+                        ></textarea>
                         @if (getOptionGroups(qGroup).length > 2 && qGroup.get('type')?.value === QuestionType.SingleChoice) {
                           <button type="button" (click)="removeOption(qIdx, oIdx)" class="btn-opt-delete">✕</button>
                         }
@@ -518,6 +541,66 @@ import { QuestionType, CreateQuizQuestionItem } from '../../../core/models/quiz.
     .btn-opt-delete { background: var(--color-danger-bg); border: 1px solid var(--color-danger-border); color: var(--color-danger); border-radius: 4px; padding: 0.35rem 0.6rem; font-weight: 700; cursor: pointer; }
 
     .form-actions-bar { display: flex; justify-content: flex-end; gap: 0.85rem; }
+    .q-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    .q-header-left { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .q-header-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn-code-tool {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-body);
+      border-radius: 6px;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      &:hover {
+        border-color: var(--color-primary-300);
+        color: var(--color-primary-700);
+      }
+      &.active {
+        background: var(--color-primary-50);
+        border-color: var(--color-primary-600);
+        color: var(--color-primary-700);
+      }
+    }
+    .textarea-control {
+      resize: vertical;
+      line-height: 1.5;
+      font-family: inherit;
+      min-height: 44px;
+    }
+    .question-statement-textarea {
+      font-weight: 500;
+      font-size: 0.96rem;
+    }
+    .is-code-input {
+      font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+      font-size: 0.86rem;
+      line-height: 1.55;
+      tab-size: 4;
+    }
+    .q-preview-box {
+      margin-top: 0.65rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--color-primary-200);
+      border-left: 3px solid var(--color-primary-600);
+      border-radius: var(--radius-md);
+      min-width: 0;
+    }
+    .q-preview-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--color-primary-700);
+      margin-bottom: 0.35rem;
+    }
+    .option-row { display: flex; align-items: flex-start; gap: 0.65rem; margin-bottom: 0.55rem; }
+    .option-row .check-control { margin-top: 0.55rem; flex-shrink: 0; }
+    .option-textarea { resize: vertical; min-height: 40px; line-height: 1.45; min-width: 0; flex: 1; }
     .toast-notification {
       position: fixed;
       top: 80px;
@@ -553,7 +636,7 @@ import { QuestionType, CreateQuizQuestionItem } from '../../../core/models/quiz.
       .qpb-actions { display: grid; grid-template-columns: 1fr; width: 100%; gap: 0.5rem; }
       .qpb-actions .btn, .form-actions-bar .btn { width: 100%; justify-content: center; }
       .form-actions-bar { flex-direction: column-reverse; gap: 0.5rem; }
-      .option-row { align-items: center; flex-wrap: nowrap; }
+      .option-row { align-items: flex-start; flex-wrap: nowrap; }
       .option-input { min-width: 0; flex: 1; }
       .btn-opt-delete { min-width: 38px; min-height: 38px; flex-shrink: 0; }
     }
@@ -812,6 +895,42 @@ export class QuizEditorComponent implements OnInit {
 
   addQuestion(): void {
     this.questionsArray.push(this.createQuestionGroup());
+  }
+
+  private readonly questionPreviewOverrides = new WeakMap<FormGroup, boolean>();
+
+  looksLikeCodeText(value: unknown): boolean {
+    const str = String(value ?? '');
+    return str.includes('```') || str.includes('`') || /\n\s{2,}|\b(def|function|class|const|let|var|int|printf|console\.log|SELECT)\b|;\s*(\n|$)/.test(str);
+  }
+
+  getQuestionRows(value: unknown): number {
+    const lines = String(value ?? '').split('\n').length;
+    return Math.min(10, Math.max(2, lines));
+  }
+
+  getOptionRows(value: unknown): number {
+    const lines = String(value ?? '').split('\n').length;
+    return Math.min(5, Math.max(1, lines));
+  }
+
+  isQuestionPreviewVisible(qGroup: FormGroup): boolean {
+    const override = this.questionPreviewOverrides.get(qGroup);
+    if (override !== undefined) return override;
+    return this.looksLikeCodeText(qGroup.get('questionText')?.value);
+  }
+
+  toggleQuestionPreview(qGroup: FormGroup): void {
+    this.questionPreviewOverrides.set(qGroup, !this.isQuestionPreviewVisible(qGroup));
+  }
+
+  insertCodeSnippet(qIndex: number): void {
+    const qGroup = this.questionsArray.at(qIndex) as FormGroup;
+    const ctrl = qGroup.get('questionText');
+    const existing = String(ctrl?.value ?? '').trimEnd();
+    const snippet = '```python\n# Enter code here\n```';
+    ctrl?.setValue(existing ? `${existing}\n${snippet}` : snippet);
+    this.questionPreviewOverrides.set(qGroup, true);
   }
 
   removeQuestion(qIndex: number): void {
