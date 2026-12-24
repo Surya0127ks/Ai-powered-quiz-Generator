@@ -466,14 +466,16 @@ interface FaqItem {
       width: 100%;
     }
 
-    /* Crisp Single-Row Navigation */
+    /* Quiet Navigation */
     .landing-navbar {
       position: sticky;
       top: 0;
       z-index: 100;
       height: 60px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-strong);
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
     }
@@ -520,14 +522,14 @@ interface FaqItem {
       height: 34px;
       padding: 0 0.75rem;
       border-radius: 8px;
-      color: var(--text-heading) !important;
-      font-size: 0.9rem;
+      color: var(--text-body) !important;
+      font-size: 0.875rem;
       font-weight: 500;
       text-decoration: none;
       transition: background-color var(--transition-fast), color var(--transition-fast);
       &:hover {
         background: var(--bg-hover);
-        color: var(--color-primary-700) !important;
+        color: var(--text-heading) !important;
       }
     }
     .theme-toggle-btn {
@@ -535,8 +537,8 @@ interface FaqItem {
       height: 36px;
       border-radius: 8px;
       background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      color: var(--text-heading);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-body);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -544,19 +546,19 @@ interface FaqItem {
       transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
       &:hover {
         background: var(--bg-hover);
-        border-color: var(--color-primary-300);
-        color: var(--color-primary-700);
+        border-color: var(--border-strong);
+        color: var(--text-heading);
       }
     }
     .btn-primary-nav {
       display: inline-flex;
       align-items: center;
       height: 36px;
-      padding: 0 1.05rem;
+      padding: 0 1rem;
       background: var(--color-primary-600);
       color: #ffffff !important;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.875rem;
+      font-weight: 500;
       border-radius: 8px;
       text-decoration: none;
       transition: background-color var(--transition-fast), transform var(--transition-fast);
@@ -564,14 +566,14 @@ interface FaqItem {
       &:active { transform: scale(0.985); }
     }
 
-    /* Asymmetric Split Hero with Crisp Architectural Paper Grid */
+    /* Asymmetric Split Hero with Subtle Architectural Paper Grid */
     .hero-band {
       background-color: var(--bg-app);
       background-image:
-        radial-gradient(rgba(29, 78, 216, 0.13) 1px, transparent 1px),
-        linear-gradient(180deg, var(--bg-surface) 0%, var(--surface-tint-blue) 45%, var(--bg-app) 100%);
+        radial-gradient(rgba(29, 78, 216, 0.09) 1px, transparent 1px),
+        linear-gradient(180deg, var(--surface-tint-blue) 0%, var(--bg-app) 100%);
       background-size: 22px 22px, 100% 100%;
-      border-bottom: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-hairline);
     }
     .hero-section {
       max-width: 1200px;
@@ -600,15 +602,16 @@ interface FaqItem {
     .hero-kicker {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.32rem 0.8rem;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
       border-radius: 6px;
-      background: var(--surface-tint-blue);
-      border: 1px solid var(--color-primary-300);
+      background: var(--bg-surface);
+      border: 1px solid var(--color-primary-200);
       color: var(--color-primary-700);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      margin-bottom: 0.95rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      margin-bottom: 0.9rem;
+      box-shadow: var(--shadow-sm);
     }
     .kicker-dot {
       width: 6px;
@@ -619,18 +622,18 @@ interface FaqItem {
     }
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.25rem, 4.3vw, 3.55rem);
-      font-weight: 600;
+      font-size: clamp(2.15rem, 4.3vw, 3.5rem);
+      font-weight: 500;
       color: var(--text-heading) !important;
       line-height: 1.08;
       letter-spacing: -0.025em;
       margin: 0 0 1rem 0;
     }
     .hero-subtitle {
-      font-size: 1.0625rem;
+      font-size: 1.02rem;
       color: var(--text-body);
-      line-height: 1.6;
-      max-width: 35rem;
+      line-height: 1.58;
+      max-width: 34rem;
       margin: 0 0 1.65rem 0;
       font-weight: 400;
     }
@@ -647,17 +650,16 @@ interface FaqItem {
       justify-content: center;
       gap: 0.5rem;
       height: 44px;
-      padding: 0 1.35rem;
+      padding: 0 1.25rem;
       background: var(--color-primary-600);
-      border: 1px solid var(--color-primary-700);
+      border: 1px solid var(--color-primary-600);
       color: #ffffff !important;
-      font-size: 0.96875rem;
-      font-weight: 600;
+      font-size: 0.9375rem;
+      font-weight: 500;
       border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.24);
       text-decoration: none;
       transition: background-color var(--transition-fast), transform var(--transition-fast);
-      &:hover { background: var(--color-primary-700); border-color: var(--color-primary-800); }
+      &:hover { background: var(--color-primary-700); border-color: var(--color-primary-700); }
       &:active { transform: scale(0.985); }
     }
     .btn-hero-secondary {
@@ -665,27 +667,26 @@ interface FaqItem {
       align-items: center;
       justify-content: center;
       height: 44px;
-      padding: 0 1.35rem;
+      padding: 0 1.25rem;
       background: var(--bg-surface);
       color: var(--text-heading) !important;
-      border: 1.5px solid var(--border-strong);
-      font-size: 0.96875rem;
-      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      font-size: 0.9375rem;
+      font-weight: 500;
       border-radius: 8px;
       text-decoration: none;
-      transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-      &:hover { background: var(--bg-hover); border-color: var(--color-primary-300); }
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+      &:hover { background: var(--bg-hover); }
       &:active { transform: scale(0.985); }
     }
     .hero-spec-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem 0.75rem;
+      gap: 0.45rem 0.65rem;
       font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--text-body);
+      font-size: 0.75rem;
+      color: var(--text-muted);
       margin: 0;
     }
     .spec-item {
@@ -713,17 +714,18 @@ interface FaqItem {
     }
     .exam-folio {
       background: var(--bg-surface);
-      border: 1.5px solid var(--border-strong);
-      border-radius: 12px;
-      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--color-primary-600);
+      border-radius: 14px;
+      box-shadow: 0 14px 36px rgba(21, 28, 44, 0.10);
       overflow: hidden;
       max-width: 100%;
     }
     .folio-header {
-      height: 42px;
+      height: 40px;
       padding: 0 1rem;
-      background: #0f172a;
-      border-bottom: 1px solid #1e293b;
+      background: var(--surface-tint-blue);
+      border-bottom: 1px solid var(--border-hairline);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -731,28 +733,23 @@ interface FaqItem {
     }
     .folio-url, .folio-meta {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
     .folio-url {
-      color: #f1f5f9;
-      font-weight: 500;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .folio-meta {
-      color: #93c5fd;
-      font-weight: 600;
-    }
     .folio-progress-track {
-      height: 3px;
-      background: rgba(15, 23, 42, 0.10);
+      height: 2px;
+      background: var(--border-hairline);
     }
     .folio-progress-fill {
       width: 25%;
       height: 100%;
-      background: var(--color-primary-500);
+      background: var(--color-primary-600);
     }
     .folio-body {
       padding: 1.5rem;
@@ -761,7 +758,7 @@ interface FaqItem {
       gap: 1.25rem;
     }
     .folio-question-block {
-      border-left: 3px solid var(--color-primary-600);
+      border-left: 2px solid var(--color-primary-600);
       padding-left: 1rem;
     }
     .folio-q-meta {
@@ -772,21 +769,20 @@ interface FaqItem {
     }
     .folio-q-num {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--color-primary-700);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--color-primary-600);
     }
     .folio-q-tag {
       font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 500;
+      font-size: 0.75rem;
       color: var(--text-muted);
     }
     .folio-q-text {
-      font-size: 1rem;
-      font-weight: 600;
+      font-size: 0.9375rem;
+      font-weight: 500;
       color: var(--text-heading);
-      line-height: 1.48;
+      line-height: 1.45;
       margin: 0;
     }
     .folio-options {
@@ -798,33 +794,30 @@ interface FaqItem {
       display: flex;
       align-items: center;
       gap: 0.75rem;
-      padding: 0.68rem 0.9rem;
-      border: 1px solid var(--border-strong);
+      padding: 0.625rem 0.875rem;
+      border: 1px solid var(--border-hairline);
       border-radius: 8px;
       background: var(--bg-surface);
-      font-size: 0.925rem;
-      font-weight: 500;
-      color: var(--text-heading);
+      font-size: 0.875rem;
+      color: var(--text-body);
     }
     .folio-opt.selected {
       background: var(--color-primary-50);
-      border: 1.5px solid var(--color-primary-600);
+      border-color: var(--color-primary-300);
       color: var(--text-heading);
-      font-weight: 600;
+      font-weight: 500;
     }
     .folio-key {
-      width: 25px;
-      height: 25px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       border: 1px solid var(--border-strong);
-      background: var(--bg-subtle);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.75rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-heading);
+      color: var(--text-muted);
       flex-shrink: 0;
     }
     .folio-key.active-key {
@@ -846,16 +839,16 @@ interface FaqItem {
       gap: 1rem;
     }
     .folio-explanation {
-      font-size: 0.85rem;
-      color: var(--text-body);
-      line-height: 1.5;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.45;
       margin: 0;
       flex: 1;
     }
     .folio-score-slip {
       flex-shrink: 0;
-      padding: 0.5rem 0.8rem;
-      background: var(--surface-tint-emerald);
+      padding: 0.5rem 0.75rem;
+      background: var(--color-success-bg);
       border: 1px solid var(--color-success-border);
       border-radius: 8px;
       display: flex;
@@ -864,14 +857,13 @@ interface FaqItem {
       gap: 2px;
     }
     .slip-label {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: var(--text-body);
+      font-size: 0.7rem;
+      color: var(--text-muted);
     }
     .slip-figure {
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.8125rem;
+      font-weight: 500;
       color: var(--color-success-text);
       font-variant-numeric: tabular-nums;
     }
@@ -896,25 +888,25 @@ interface FaqItem {
     }
     .section-label {
       display: inline-block;
-      font-size: 0.8125rem;
-      font-weight: 600;
-      padding: 0.25rem 0.65rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
       border-radius: 6px;
       background: var(--color-primary-50);
-      border: 1px solid var(--color-primary-300);
+      border: 1px solid var(--color-primary-200);
       color: var(--color-primary-700);
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.65rem;
     }
     .section-heading {
-      font-size: clamp(1.7rem, 3vw, 2.2rem);
-      font-weight: 600;
+      font-size: clamp(1.625rem, 3vw, 2.125rem);
+      font-weight: 500;
       color: var(--text-heading) !important;
       letter-spacing: -0.02em;
       line-height: 1.15;
       margin: 0 0 0.75rem 0;
     }
     .section-description {
-      font-size: 1.03125rem;
+      font-size: 1rem;
       color: var(--text-body);
       line-height: 1.6;
       margin: 0;
@@ -928,25 +920,17 @@ interface FaqItem {
     }
     .feature-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-top: 2.5px solid var(--color-primary-600);
-      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
       padding: 1.5rem;
-      box-shadow: var(--shadow-sm);
       transition: border-color var(--transition-fast);
-      &:hover { border-color: var(--color-primary-300); }
-    }
-    .feature-card:nth-child(3n+2) {
-      border-top-color: var(--color-teal-text);
-    }
-    .feature-card:nth-child(3n) {
-      border-top-color: var(--color-success-text);
+      &:hover { border-color: var(--border-strong); }
     }
     .feat-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
-      border: 1px solid var(--color-primary-300);
+      border: 1px solid var(--color-primary-200);
       background: var(--color-primary-50);
       color: var(--color-primary-600);
       display: inline-flex;
@@ -965,23 +949,21 @@ interface FaqItem {
       color: var(--color-success-text);
     }
     .feature-card h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 500;
       color: var(--text-heading) !important;
       margin: 0 0 0.5rem 0;
     }
     .feature-card p {
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       color: var(--text-body);
-      line-height: 1.58;
+      line-height: 1.55;
       margin: 0;
     }
     .code-pill {
       font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: 0.78rem;
       background: var(--color-primary-50);
-      border: 1px solid var(--color-primary-200);
       padding: 2px 6px;
       border-radius: 4px;
       color: var(--color-primary-700);
@@ -995,49 +977,32 @@ interface FaqItem {
     }
     .step-card {
       background: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      border-top: 2.5px solid var(--color-primary-600);
-      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
       padding: 1.5rem;
-    }
-    .step-card:nth-child(2) {
-      border-top-color: var(--color-teal-text);
-      .step-number {
-        background: var(--color-teal-bg);
-        border-color: var(--color-teal-border);
-        color: var(--color-teal-text);
-      }
-    }
-    .step-card:nth-child(3) {
-      border-top-color: var(--color-success-text);
-      .step-number {
-        background: var(--color-success-bg);
-        border-color: var(--color-success-border);
-        color: var(--color-success-text);
-      }
     }
     .step-number {
       display: inline-block;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.22rem 0.6rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
       border-radius: 6px;
       background: var(--color-primary-50);
-      border: 1px solid var(--color-primary-300);
+      border: 1px solid var(--color-primary-200);
       color: var(--color-primary-700);
       margin-bottom: 0.875rem;
     }
     .step-card h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-size: 1rem;
+      font-weight: 500;
       color: var(--text-heading) !important;
       margin: 0 0 0.5rem 0;
     }
     .step-card p {
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       color: var(--text-body);
-      line-height: 1.58;
+      line-height: 1.55;
       margin: 0;
     }
 
@@ -1049,20 +1014,19 @@ interface FaqItem {
     }
     .role-card {
       background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
       padding: 1.75rem;
-      box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
     }
-    .role-cobalt  { border-top: 3px solid var(--color-primary-600); }
-    .role-emerald { border-top: 3px solid var(--color-success-text); }
-    .role-amber   { border-top: 3px solid var(--color-warning-text); }
-    .role-teal    { border-top: 3px solid var(--color-teal-text); }
+    .role-cobalt  { border-top: 2px solid var(--color-primary-600); }
+    .role-emerald { border-top: 2px solid var(--color-success-text); }
+    .role-amber   { border-top: 2px solid var(--color-warning-text); }
+    .role-teal    { border-top: 2px solid var(--color-teal-text); }
     .role-label {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.8125rem;
+      font-weight: 500;
       color: var(--color-primary-600);
       margin-bottom: 0.5rem;
     }
@@ -1070,15 +1034,15 @@ interface FaqItem {
     .role-label-amber   { color: var(--color-warning-text); }
     .role-label-teal    { color: var(--color-teal-text); }
     .role-card h3 {
-      font-size: 1.15rem;
-      font-weight: 600;
+      font-size: 1.125rem;
+      font-weight: 500;
       color: var(--text-heading) !important;
       margin: 0 0 0.625rem 0;
     }
     .role-card p {
-      font-size: 0.9375rem;
+      font-size: 0.875rem;
       color: var(--text-body);
-      line-height: 1.58;
+      line-height: 1.55;
       margin: 0 0 1.25rem 0;
     }
     .role-bullets {
@@ -1087,13 +1051,13 @@ interface FaqItem {
       margin: auto 0 0 0;
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.5rem;
     }
     .role-bullets li {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      font-size: 0.925rem;
+      gap: 0.5rem;
+      font-size: 0.875rem;
       color: var(--text-body);
       svg { color: var(--color-primary-600); flex-shrink: 0; }
     }
@@ -1110,12 +1074,12 @@ interface FaqItem {
     }
     .faq-item {
       background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 12px;
       padding: 1.125rem 1.25rem;
       transition: border-color var(--transition-fast), background-color var(--transition-fast);
-      &:hover { border-color: var(--color-primary-300); }
-      &.open { border-color: var(--color-primary-300); }
+      &:hover { border-color: var(--border-strong); }
+      &.open { border-color: var(--border-strong); }
     }
     .faq-question-heading { margin: 0; font-size: inherit; }
     .faq-question-row {
@@ -1132,15 +1096,15 @@ interface FaqItem {
       cursor: pointer;
     }
     .faq-question-title {
-      font-size: 1rem;
-      font-weight: 600;
+      font-size: 0.9375rem;
+      font-weight: 500;
       color: var(--text-heading) !important;
       line-height: 1.45;
     }
     .faq-chevron {
       font-family: var(--font-mono);
-      font-size: 1.2rem;
-      color: var(--text-body);
+      font-size: 1.125rem;
+      color: var(--text-muted);
       line-height: 1;
       flex-shrink: 0;
     }
@@ -1149,7 +1113,7 @@ interface FaqItem {
       padding-top: 0.75rem;
       border-top: 1px solid var(--border-hairline);
       p {
-        font-size: 0.9375rem;
+        font-size: 0.875rem;
         color: var(--text-body);
         line-height: 1.6;
         margin: 0;
@@ -1164,33 +1128,26 @@ interface FaqItem {
       width: 100%;
     }
     .cta-inner {
-      background: #0f172a;
-      border: 1px solid #1e293b;
-      border-radius: 12px;
-      padding: 3rem 2.25rem;
+      background: var(--surface-tint-blue);
+      border: 1px solid var(--color-primary-200);
+      border-radius: 16px;
+      padding: 3rem 2rem;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 0.75rem;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
       h2 {
         font-family: var(--font-display);
         font-size: clamp(1.75rem, 3.2vw, 2.25rem);
-        font-weight: 600;
-        color: #ffffff !important;
+        font-weight: 500;
+        color: var(--text-heading) !important;
         margin: 0;
       }
       p {
-        font-size: 1.03125rem;
-        color: #cbd5e1 !important;
-        max-width: 38rem;
+        font-size: 1rem;
+        color: var(--text-body);
+        max-width: 36rem;
         margin: 0 0 0.75rem 0;
-      }
-      .btn-hero-secondary {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: rgba(255, 255, 255, 0.28);
-        color: #ffffff !important;
-        &:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.45); }
       }
     }
     .cta-buttons {
@@ -1198,18 +1155,10 @@ interface FaqItem {
       flex-wrap: wrap;
       gap: 0.75rem;
     }
-    :host-context([data-theme="dark"]) .folio-header {
-      background: #0b0f17;
-      border-bottom-color: rgba(241, 245, 249, 0.14);
-    }
-    :host-context([data-theme="dark"]) .cta-inner {
-      background: #172133;
-      border-color: rgba(96, 165, 250, 0.32);
-    }
 
     /* Footer */
     .landing-footer {
-      border-top: 1px solid var(--border-strong);
+      border-top: 1px solid var(--border-hairline);
       background: var(--footer-bg);
       padding: 2.5rem 0 2rem;
       margin-top: auto;
@@ -1225,19 +1174,19 @@ interface FaqItem {
     }
     .footer-tagline {
       margin-top: 0.5rem;
-      font-size: 0.925rem;
-      color: var(--text-body);
+      font-size: 0.875rem;
+      color: var(--text-muted);
     }
     .footer-links-group {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem 1.5rem;
       a {
-        color: var(--text-heading) !important;
-        font-size: 0.925rem;
+        color: var(--text-body) !important;
+        font-size: 0.875rem;
         font-weight: 500;
         text-decoration: none;
-        &:hover { color: var(--color-primary-700) !important; }
+        &:hover { color: var(--text-heading) !important; }
       }
     }
     .footer-bottom-line {
@@ -1247,8 +1196,8 @@ interface FaqItem {
       align-items: center;
       flex-wrap: wrap;
       gap: 0.75rem;
-      font-size: 0.85rem;
-      color: var(--text-body);
+      font-size: 0.8125rem;
+      color: var(--text-muted);
     }
     .mono-meta {
       font-family: var(--font-mono);
@@ -1275,15 +1224,28 @@ interface FaqItem {
 
     @media (max-width: 640px) {
       .hide-xs, .hide-mobile-xs { display: none; }
+      .landing-navbar { background: var(--bg-surface); border-bottom-color: var(--border-strong); }
       .landing-navbar .nav-container { padding-inline: 1rem; gap: 0.5rem; }
-      .btn-primary-nav { padding: 0 0.9rem; font-size: 0.875rem; height: 36px; }
+      .btn-primary-nav { padding: 0 0.9rem; font-size: 0.875rem; font-weight: 600; height: 36px; }
 
+      .hero-band {
+        background-image:
+          radial-gradient(rgba(29, 78, 216, 0.11) 1px, transparent 1px),
+          linear-gradient(180deg, var(--surface-tint-blue) 0%, var(--bg-app) 100%);
+      }
       .hero-section { padding: 1.5rem 1rem 2rem; min-height: auto; }
       .hero-split { gap: 1.4rem; }
       .hero-copy { align-items: center; text-align: center; }
-      .hero-kicker { font-size: 0.8rem; margin-bottom: 0.7rem; }
+      .hero-kicker {
+        font-size: 0.8rem;
+        font-weight: 600;
+        background: var(--surface-tint-blue);
+        border-color: var(--color-primary-300);
+        margin-bottom: 0.7rem;
+      }
       .hero-title {
         font-size: clamp(1.85rem, 7.6vw, 2.2rem);
+        font-weight: 600;
         line-height: 1.12;
         text-wrap: balance;
         margin-bottom: 0.7rem;
@@ -1293,7 +1255,7 @@ interface FaqItem {
         line-height: 1.55;
         text-wrap: balance;
         max-width: 34ch;
-        color: var(--text-body);
+        color: var(--text-heading);
         margin-bottom: 1.15rem;
       }
       .hero-cta {
@@ -1313,7 +1275,12 @@ interface FaqItem {
         height: 44px;
         padding: 0 0.75rem;
         font-size: 0.925rem;
+        font-weight: 600;
         margin: 0;
+      }
+      .btn-hero-secondary {
+        border-width: 1.5px;
+        border-color: var(--border-strong);
       }
       .hero-spec-strip {
         display: grid;
@@ -1323,30 +1290,66 @@ interface FaqItem {
       }
       .spec-item {
         justify-content: center;
-        padding: 0.48rem 0.55rem;
+        padding: 0.5rem 0.55rem;
         background: var(--bg-surface);
         border: 1px solid var(--border-strong);
+        border-left-width: 3px;
         border-radius: 8px;
-        font-size: 0.78rem;
+        font-size: 0.79rem;
         font-weight: 600;
         color: var(--text-heading);
       }
+      .spec-item:nth-child(1) { border-left-color: var(--color-primary-600); }
+      .spec-item:nth-child(3) { border-left-color: var(--color-success-text); }
+      .spec-item:nth-child(5) { border-left-color: var(--color-teal-text); }
+      .spec-item:nth-child(7) { border-left-color: var(--color-warning-text); }
       .spec-sep { display: none; }
 
-      .folio-header { height: auto; min-height: 38px; padding: 0.5rem 0.85rem; flex-wrap: wrap; gap: 0.25rem 0.6rem; }
-      .folio-url, .folio-meta { font-size: 0.78rem; }
+      .exam-folio {
+        border-color: var(--color-primary-200);
+        border-top-width: 2.5px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      }
+      .folio-header {
+        height: auto;
+        min-height: 38px;
+        padding: 0.5rem 0.85rem;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.6rem;
+        border-bottom-color: var(--color-primary-200);
+      }
+      .folio-url { font-size: 0.78rem; font-weight: 600; color: var(--text-heading); }
+      .folio-meta { font-size: 0.78rem; font-weight: 600; color: var(--color-primary-700); }
+      .folio-q-num, .folio-q-tag { font-size: 0.78rem; font-weight: 600; }
       .folio-body { padding: 0.95rem; gap: 0.78rem; }
-      .folio-q-text { font-size: 0.95rem; line-height: 1.44; }
+      .folio-q-text { font-size: 0.94rem; font-weight: 600; line-height: 1.45; }
       .folio-options { gap: 0.45rem; }
-      .folio-opt { padding: 0.55rem 0.7rem; font-size: 0.875rem; gap: 0.6rem; }
-      .folio-key { width: 24px; height: 24px; font-size: 0.74rem; }
+      .folio-opt {
+        padding: 0.55rem 0.72rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-heading);
+        border-color: var(--border-strong);
+        gap: 0.6rem;
+      }
+      .folio-key {
+        width: 24px;
+        height: 24px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-heading);
+        background: var(--bg-subtle);
+      }
       .folio-footer { flex-direction: column; align-items: stretch; gap: 0.6rem; padding-top: 0.75rem; }
-      .folio-explanation { font-size: 0.825rem; }
+      .folio-explanation { font-size: 0.82rem; color: var(--text-body); line-height: 1.48; }
       .folio-score-slip { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; padding: 0.5rem 0.75rem; }
+      .slip-label { font-size: 0.76rem; color: var(--text-body); font-weight: 500; }
+      .slip-figure { font-size: 0.84rem; font-weight: 600; }
 
       .section { padding: 2.5rem 1rem; }
       .section-header { margin-bottom: 1.5rem; }
-      .section-description { font-size: 0.96875rem; }
+      .section-label { font-size: 0.8rem; font-weight: 600; }
+      .section-description { font-size: 0.95rem; }
       .features-grid { grid-template-columns: 1fr; gap: 0.85rem; }
       .feature-card {
         display: grid;
@@ -1355,25 +1358,37 @@ interface FaqItem {
         row-gap: 0.3rem;
         padding: 1.05rem;
         align-items: start;
+        border-color: var(--border-strong);
+        border-left: 3px solid var(--color-primary-600);
       }
+      .feature-card:nth-child(3n+2) { border-left-color: var(--color-teal-text); }
+      .feature-card:nth-child(3n) { border-left-color: var(--color-success-text); }
       .feature-card .feat-icon { grid-row: 1 / span 2; margin-bottom: 0; width: 40px; height: 40px; }
-      .feature-card h3 { grid-column: 2; margin: 0; font-size: 1rem; }
+      .feature-card h3 { grid-column: 2; margin: 0; font-size: 1rem; font-weight: 600; }
       .feature-card p { grid-column: 2; font-size: 0.9rem; line-height: 1.55; }
 
       .steps-grid { grid-template-columns: 1fr; gap: 0.85rem; }
-      .step-card { padding: 1.15rem; }
-      .step-number { margin-bottom: 0.55rem; }
+      .step-card { padding: 1.1rem; border-color: var(--border-strong); border-left: 3px solid var(--color-primary-600); }
+      .step-card:nth-child(2) { border-left-color: var(--color-teal-text); }
+      .step-card:nth-child(3) { border-left-color: var(--color-success-text); }
+      .step-number { margin-bottom: 0.5rem; font-weight: 600; }
+      .step-card h3 { font-size: 1rem; font-weight: 600; }
       .step-card p { font-size: 0.9rem; }
 
       .roles-grid { grid-template-columns: 1fr; gap: 0.9rem; }
-      .role-card { padding: 1.25rem; }
+      .role-card { padding: 1.25rem; border-color: var(--border-strong); }
+      .role-card h3 { font-weight: 600; }
       .role-card p, .role-bullets li { font-size: 0.9rem; }
+      .faq-item { border-color: var(--border-strong); }
+      .faq-question-title { font-size: 0.98rem; font-weight: 600; }
+      .faq-answer-body p { font-size: 0.9rem; }
       .bottom-cta { padding: 0 1rem 2.75rem; }
       .cta-inner { padding: 1.65rem 1.15rem; align-items: center; text-align: center; }
       .cta-inner p { font-size: 0.95rem; }
       .cta-buttons { width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.65rem; }
-      .cta-buttons a { width: 100%; justify-content: center; }
+      .cta-buttons a { width: 100%; justify-content: center; font-weight: 600; }
       .footer-container { padding-inline: 1rem; }
+      .footer-tagline, .footer-links-group a, .footer-bottom-line { font-size: 0.875rem; }
     }
   `]
 })
